@@ -108,3 +108,25 @@ $$
 + [Library Checker - Enumerate Triangles](https://judge.yosupo.jp/problem/enumerate_triangles)
 + [CCO 2021 - Swap Swap Sort](https://qoj.ac/contest/745/problem/2706)
 + [IOI 2009 - Regions](https://qoj.ac/contest/2268/problem/12791)
+
+## Change Making Problem
+
+Change Making Problem은 $1 = a_1 < a_2 < \cdots < a_n$($a_i$는 정수)인 수열 $A = (a_1, a_2, \dots, a_n)$와 음이 아닌 정수 $x$ 에 대해 $x = \sum_{i=1}^{n}{k_ia_i}$ ($k_i \ge 0$, $k_i$는 정수)를 만족하는 $\sum_{i=1}^{n}{k_i}$를 최소화하는 문제이다.
+
+다시 말해 Change Making Problem은 $x$원을 만들기 위해 필요한 동전의 개수를 최소화하는 문제이다. 모든 $x$에 대해 값이 큰 동전부터 최대한 많이 사용하는 그리디 전략을 사용했을 때 필요한 동전의 개수가 최적해와 같으면 이를 Canonical Coin System이라고 한다.
+
+## Frobenius Coin Problem
+
+Frobenius Coin Problem은 $0 < a_1 < a_2 < \cdots < a_n$($a_i$는 정수)이고 $\gcd(a_1, a_2, \dots, a_n) = 1$인 수열 $A = (a_1, a_2, \dots, a_n)$에 대해 $\sum_{i=1}^{n}{k_ia_i}$ ($k_i \ge 0$, $k_i$는 정수)로 표현할 수 없는 가장 큰 정수인 Frobenius Number를 구하는 문제이다. 
+
+$n=2$일 때의 Frobenius Number는 $a_1a_2 - a_1 - a_2$이다.
+
+정점 $0, 1, \dots, a_1 - 1$과 정점 $u$에서 정점 $(u + a_i) \mod a_1$로 향하는 가중치 $a_i$의 간선으로 이루어진 그래프에서 정점 $0$에서 정점 $u$까지의 최단 경로의 길이를 $d_u$라고 하자. 음이 아닌 정수 $x$가 $\sum_{i=1}^{n}{k_ia_i}$로 표현 가능할 필요충분조건은 $x \ge d_{x \mod a_1}$이고 Frobenius Number는 $\max d_u - a_1$이다. 이는 다익스트라로 $O(na_1\log a_1)$에 계산 가능하다.
+
+## Brown's Criterion
+
+ $0 \le a_1 \le a_2 \le \cdots \le a_n$($a_i$는 정수)인 수열 $A = (a_1, a_2, \dots, a_n)$에 대해 $0 \le x \le \sum_{i=1}^{n}{a_i}$인 모든 정수 $x$를 $\sum_{i=1}^{n}{\epsilon_ia_i}$ ($\epsilon_i \in \{0, 1\}$)로 표현 가능할 필요충분조건은 모든 $i$ ($1 \le i \le n$)에 대해 $a_i \le 1 + \sum_{j=1}^{i-1}{a_j}$를 만족하는 것이다.
+
+이를 만족하는 경우 큰 $a_i$부터 그리디하게 사용하는 것으로 $x = \sum_{i=1}^{n}{\epsilon_ia_i}$를 만족하는 해를 구성할 수 있다.
+
+이를 만족하지 않는 경우 $a_i > 1 + \sum_{j=1}^{i-1}{a_j}$인 가장 작은 $i$에 대해 $x = 1 + \sum_{j=1}^{i-1}{a_j}$는 표현할 수 없는 가장 작은 양의 정수이다.
