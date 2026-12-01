@@ -76,8 +76,8 @@ data:
   timestamp: '2026-10-12 17:57:57+00:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/graph/sssp.test.cpp
   - test/graph/goldberg_radzik.test.cpp
+  - test/graph/sssp.test.cpp
 documentation_of: graph/goldberg_radzik.hpp
 layout: document
 redirect_from:
