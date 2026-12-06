@@ -20,7 +20,7 @@ $$
 $$
 
 $$
-\frac{1}{(1-x)^{m+1}}=\sum_{i=0}^{\infty}{\binom{i+m}{i}x^i}
+\frac{1}{(1-x)^{m+1}}=\sum_{i=0}^{\infty}{\binom{i+m}{m}x^i}
 $$
 
 ## 이항분포
