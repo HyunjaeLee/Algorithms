@@ -83,8 +83,8 @@ data:
   isVerificationFile: false
   path: game/surreal.hpp
   requiredBy:
-  - game/ordinal_sum.hpp
   - game/numnim.hpp
+  - game/ordinal_sum.hpp
   timestamp: '2026-11-05 13:44:03+00:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

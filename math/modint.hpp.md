@@ -108,15 +108,15 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/graph/aizu1404.test.cpp
-  - test/transform/chayas.test.cpp
   - test/segment_tree/sparse_lazy_segtree.test.cpp
   - test/segment_tree/sparse_segtree.test.cpp
-  - test/math/aizu3614.test.cpp
-  - test/math/aizu2870.test.cpp
   - test/dp/rerooting.test.cpp
   - test/dp/reroot_dfs.test.cpp
   - test/convolution/bitwise_and_convolution.test.cpp
   - test/convolution/bitwise_or_convolution.test.cpp
+  - test/transform/chayas.test.cpp
+  - test/math/aizu3614.test.cpp
+  - test/math/aizu2870.test.cpp
 documentation_of: math/modint.hpp
 layout: document
 redirect_from:
