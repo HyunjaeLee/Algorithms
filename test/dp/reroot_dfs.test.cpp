@@ -28,7 +28,7 @@ int main() {
         return {l.first + r.first, l.second + r.second};
     };
     auto add_edge = [&](Subtree d, EdgeWeight w) -> Children {
-        return {w.first * d.first + Z::raw(w.second) * d.second, d.second};
+        return {w.first * d.first + Z(w.second) * d.second, d.second};
     };
     auto add_vertex = [&](Children d, int i) -> Subtree { return {d.first + a[i], d.second + 1}; };
     auto e = []() -> Children { return {0, 0}; };

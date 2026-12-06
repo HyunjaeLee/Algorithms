@@ -8,23 +8,23 @@
 #include <type_traits>
 #include <utility>
 
-template <std::signed_integral auto mod> struct modint {
-    using T = decltype(mod);
-    static_assert(0 < mod && mod <= std::numeric_limits<T>::max() / 2 + 1);
+template <std::signed_integral auto MOD> struct modint {
+    using T = decltype(MOD);
+    static_assert(0 < MOD && MOD <= std::numeric_limits<T>::max() / 2 + 1);
     constexpr modint() : v(0) {}
-    constexpr modint(std::integral auto x) : v(T((x % mod + mod) % mod)) {}
+    constexpr modint(std::integral auto x) : v(T((x % MOD + MOD) % MOD)) {}
     constexpr modint &operator+=(modint o) {
-        v = (v + o.v) % mod;
+        v = (v + o.v) % MOD;
         return *this;
     }
     constexpr modint &operator-=(modint o) {
-        v = (v - o.v + mod) % mod;
+        v = (v - o.v + MOD) % MOD;
         return *this;
     }
     constexpr modint &operator*=(modint o) {
         static_assert(sizeof(T) <= sizeof(long long));
         using U = std::conditional_t<sizeof(T) <= sizeof(int), long long, __int128>;
-        v = T(U(v) * o.v % mod);
+        v = T(U(v) * o.v % MOD);
         return *this;
     }
     constexpr modint &operator/=(modint o) { return *this *= o.inv(); }
@@ -46,7 +46,7 @@ template <std::signed_integral auto mod> struct modint {
         return r;
     }
     constexpr modint inv() const {
-        T a = v, b = mod, s = 1, t = 0;
+        T a = v, b = MOD, s = 1, t = 0;
         while (b) {
             T q = a / b;
             std::swap(a -= b * q, b);
@@ -56,6 +56,7 @@ template <std::signed_integral auto mod> struct modint {
         return s;
     }
     constexpr T val() const { return v; }
+    static constexpr T mod() { return MOD; }
     friend std::ostream &operator<<(std::ostream &os, modint a) { return os << a.v; }
     friend std::istream &operator>>(std::istream &is, modint &a) {
         long long x;

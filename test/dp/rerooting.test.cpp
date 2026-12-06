@@ -24,7 +24,7 @@ int main() {
     using Child = std::pair<Z, int>;
     auto rake = [&](Child l, Child r) -> Child { return {l.first + r.first, l.second + r.second}; };
     auto add_edge = [&](Subtree d, EdgeWeight w) -> Child {
-        return {w.first * d.first + Z::raw(w.second) * d.second, d.second};
+        return {w.first * d.first + Z(w.second) * d.second, d.second};
     };
     auto add_vertex = [&](Child d, int i) -> Subtree { return {d.first + a[i], d.second + 1}; };
     auto e = []() -> Child { return {0, 0}; };
