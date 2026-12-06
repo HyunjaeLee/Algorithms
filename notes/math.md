@@ -15,6 +15,14 @@ $$
 (1 - x)^{-n} = \sum_{i = 0}^{\infty}{_nH_i \times x^i}
 $$
 
+$$
+\frac{x^m}{(1-x)^{m+1}} = \sum_{i=0}^{\infty}{\binom{i}{m}x^i}
+$$
+
+$$
+\frac{1}{(1-x)^{m+1}}=\sum_{i=0}^{\infty}{\binom{i+m}{i}x^i}
+$$
+
 ## 이항분포
 
 $$
@@ -31,6 +39,18 @@ $$
 
 $$
 \sum_{i=n}^{m}\binom{m}{i}p^i(1-p)^{m-i}=\sum_{i=n}^{m}\binom{i-1}{n-1}p^n(1-p)^{i-n}
+$$
+
+## 누적합의 생성함수
+
+$$
+f(x)=\sum_{i=0}^{\infty}{a_ix^i}
+$$
+$$
+A_i = \sum_{j=0}^{i}{a_j}
+$$
+$$
+F(x) = \sum_{i=0}^{\infty}{A_ix^i} = \frac{1}{1-x}f(x)
 $$
 
 ## $1,2,\dots,N$의 subset sum
