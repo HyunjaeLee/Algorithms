@@ -6,12 +6,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/dp/diameter_bfs.test.cpp
     title: test/dp/diameter_bfs.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/dp/rerooting.test.cpp
     title: test/dp/rerooting.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 1 \"dp/rerooting.hpp\"\n\n\n\n#include <ranges>\n#include <vector>\n\
@@ -81,7 +81,7 @@ data:
   path: dp/rerooting.hpp
   requiredBy: []
   timestamp: '2026-10-27 11:04:08+00:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/dp/rerooting.test.cpp
   - test/dp/diameter_bfs.test.cpp

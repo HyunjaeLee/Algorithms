@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: dp/reroot_dfs.hpp
     title: dp/reroot_dfs.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: math/modint.hpp
     title: math/modint.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/tree_path_composite_sum
@@ -39,15 +39,15 @@ data:
     \  dp[u] = add_vertex(suff, u);\n    };\n    dfs0(dfs0, 0, 0);\n    dfs1(dfs1,\
     \ 0, 0);\n    return dp;\n}\n\n\n#line 1 \"math/modint.hpp\"\n\n\n\n#include <cassert>\n\
     #include <concepts>\n#include <iostream>\n#include <limits>\n#include <type_traits>\n\
-    #include <utility>\n\ntemplate <std::signed_integral auto mod> struct modint {\n\
-    \    using T = decltype(mod);\n    static_assert(0 < mod && mod <= std::numeric_limits<T>::max()\
+    #include <utility>\n\ntemplate <std::signed_integral auto MOD> struct modint {\n\
+    \    using T = decltype(MOD);\n    static_assert(0 < MOD && MOD <= std::numeric_limits<T>::max()\
     \ / 2 + 1);\n    constexpr modint() : v(0) {}\n    constexpr modint(std::integral\
-    \ auto x) : v(T((x % mod + mod) % mod)) {}\n    constexpr modint &operator+=(modint\
-    \ o) {\n        v = (v + o.v) % mod;\n        return *this;\n    }\n    constexpr\
-    \ modint &operator-=(modint o) {\n        v = (v - o.v + mod) % mod;\n       \
+    \ auto x) : v(T((x % MOD + MOD) % MOD)) {}\n    constexpr modint &operator+=(modint\
+    \ o) {\n        v = (v + o.v) % MOD;\n        return *this;\n    }\n    constexpr\
+    \ modint &operator-=(modint o) {\n        v = (v - o.v + MOD) % MOD;\n       \
     \ return *this;\n    }\n    constexpr modint &operator*=(modint o) {\n       \
     \ static_assert(sizeof(T) <= sizeof(long long));\n        using U = std::conditional_t<sizeof(T)\
-    \ <= sizeof(int), long long, __int128>;\n        v = T(U(v) * o.v % mod);\n  \
+    \ <= sizeof(int), long long, __int128>;\n        v = T(U(v) * o.v % MOD);\n  \
     \      return *this;\n    }\n    constexpr modint &operator/=(modint o) { return\
     \ *this *= o.inv(); }\n    constexpr modint operator-() const { return -v; }\n\
     \    constexpr modint operator+() const { return *this; }\n    friend constexpr\
@@ -59,17 +59,18 @@ data:
     \        assert(0 <= n);\n        modint x = *this, r = 1;\n        for (; n;\
     \ x *= x, n /= 2) {\n            if (n & 1) {\n                r *= x;\n     \
     \       }\n        }\n        return r;\n    }\n    constexpr modint inv() const\
-    \ {\n        T a = v, b = mod, s = 1, t = 0;\n        while (b) {\n          \
+    \ {\n        T a = v, b = MOD, s = 1, t = 0;\n        while (b) {\n          \
     \  T q = a / b;\n            std::swap(a -= b * q, b);\n            std::swap(s\
     \ -= t * q, t);\n        }\n        assert(a == 1);\n        return s;\n    }\n\
-    \    constexpr T val() const { return v; }\n    friend std::ostream &operator<<(std::ostream\
-    \ &os, modint a) { return os << a.v; }\n    friend std::istream &operator>>(std::istream\
-    \ &is, modint &a) {\n        long long x;\n        is >> x;\n        a = x;\n\
-    \        return is;\n    }\n\nprivate:\n    T v;\n};\n\nusing modint998244353\
-    \ = modint<998244353>;\nusing modint1000000007 = modint<1000000007>;\n\n\n#line\
-    \ 5 \"test/dp/reroot_dfs.test.cpp\"\n#include <bits/stdc++.h>\n\nusing Z = modint998244353;\n\
-    \nint main() {\n    std::cin.tie(0)->sync_with_stdio(0);\n    int N;\n    std::cin\
-    \ >> N;\n    using EdgeWeight = std::pair<int, int>;\n    std::vector<std::vector<std::pair<int,\
+    \    constexpr T val() const { return v; }\n    static constexpr T mod() { return\
+    \ MOD; }\n    friend std::ostream &operator<<(std::ostream &os, modint a) { return\
+    \ os << a.v; }\n    friend std::istream &operator>>(std::istream &is, modint &a)\
+    \ {\n        long long x;\n        is >> x;\n        a = x;\n        return is;\n\
+    \    }\n\nprivate:\n    T v;\n};\n\nusing modint998244353 = modint<998244353>;\n\
+    using modint1000000007 = modint<1000000007>;\n\n\n#line 5 \"test/dp/reroot_dfs.test.cpp\"\
+    \n#include <bits/stdc++.h>\n\nusing Z = modint998244353;\n\nint main() {\n   \
+    \ std::cin.tie(0)->sync_with_stdio(0);\n    int N;\n    std::cin >> N;\n    using\
+    \ EdgeWeight = std::pair<int, int>;\n    std::vector<std::vector<std::pair<int,\
     \ EdgeWeight>>> g(N);\n    std::vector<int> a(N);\n    for (auto i = 0; i < N;\
     \ ++i) {\n        std::cin >> a[i];\n    }\n    for (auto i = 0; i < N - 1; ++i)\
     \ {\n        int u, v, b, c;\n        std::cin >> u >> v >> b >> c;\n        g[u].push_back({v,\
@@ -77,7 +78,7 @@ data:
     \ std::pair<Z, int>;\n    using Children = std::pair<Z, int>;\n    auto rake =\
     \ [&](Children l, Children r) -> Children {\n        return {l.first + r.first,\
     \ l.second + r.second};\n    };\n    auto add_edge = [&](Subtree d, EdgeWeight\
-    \ w) -> Children {\n        return {w.first * d.first + Z::raw(w.second) * d.second,\
+    \ w) -> Children {\n        return {w.first * d.first + Z(w.second) * d.second,\
     \ d.second};\n    };\n    auto add_vertex = [&](Children d, int i) -> Subtree\
     \ { return {d.first + a[i], d.second + 1}; };\n    auto e = []() -> Children {\
     \ return {0, 0}; };\n    auto dp = reroot_dfs(g, rake, add_edge, add_vertex, e);\n\
@@ -95,7 +96,7 @@ data:
     \ = std::pair<Z, int>;\n    auto rake = [&](Children l, Children r) -> Children\
     \ {\n        return {l.first + r.first, l.second + r.second};\n    };\n    auto\
     \ add_edge = [&](Subtree d, EdgeWeight w) -> Children {\n        return {w.first\
-    \ * d.first + Z::raw(w.second) * d.second, d.second};\n    };\n    auto add_vertex\
+    \ * d.first + Z(w.second) * d.second, d.second};\n    };\n    auto add_vertex\
     \ = [&](Children d, int i) -> Subtree { return {d.first + a[i], d.second + 1};\
     \ };\n    auto e = []() -> Children { return {0, 0}; };\n    auto dp = reroot_dfs(g,\
     \ rake, add_edge, add_vertex, e);\n    for (auto [sum, cnt] : dp) {\n        std::cout\
@@ -106,8 +107,8 @@ data:
   isVerificationFile: true
   path: test/dp/reroot_dfs.test.cpp
   requiredBy: []
-  timestamp: '2026-11-06 14:29:39+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-06 12:05:06+00:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/dp/reroot_dfs.test.cpp
 layout: document

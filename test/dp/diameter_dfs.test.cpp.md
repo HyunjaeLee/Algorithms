@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: dp/reroot_dfs.hpp
     title: dp/reroot_dfs.hpp
   _extendedRequiredBy: []
