@@ -7,6 +7,12 @@ data:
       path: convolution/and.hpp
       title: convolution/and.hpp
     - icon: ':heavy_check_mark:'
+      path: convolution/max_plus_convolution_concave_concave.hpp
+      title: convolution/max_plus_convolution_concave_concave.hpp
+    - icon: ':heavy_check_mark:'
+      path: convolution/min_plus_convolution_convex_convex.hpp
+      title: convolution/min_plus_convolution_convex_convex.hpp
+    - icon: ':heavy_check_mark:'
       path: convolution/or.hpp
       title: convolution/or.hpp
   - name: data_structures
@@ -308,6 +314,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/convolution/bitwise_or_convolution.test.cpp
       title: test/convolution/bitwise_or_convolution.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/convolution/max_plus_convolution_concave_concave.test.cpp
+      title: test/convolution/max_plus_convolution_concave_concave.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/convolution/min_plus_convolution_convex_convex.test.cpp
+      title: test/convolution/min_plus_convolution_convex_convex.test.cpp
   - name: test/data_structures
     pages:
     - icon: ':heavy_check_mark:'
