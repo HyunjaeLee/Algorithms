@@ -16,11 +16,11 @@ $$
 $$
 
 $$
-\frac{x^m}{(1-x)^{m+1}} = \sum_{i=0}^{\infty}{\binom{i}{m}x^i}
+\frac{x^n}{(1-x)^{n+1}} = \sum_{i=0}^{\infty}{\binom{i}{n}x^i}
 $$
 
 $$
-\frac{1}{(1-x)^{m+1}}=\sum_{i=0}^{\infty}{\binom{i+m}{m}x^i}
+\frac{1}{(1-x)^{n+1}}=\sum_{i=0}^{\infty}{\binom{i+n}{n}x^i}
 $$
 
 ## 이항분포
@@ -46,9 +46,11 @@ $$
 $$
 f(x)=\sum_{i=0}^{\infty}{a_ix^i}
 $$
+
 $$
 A_i = \sum_{j=0}^{i}{a_j}
 $$
+
 $$
 F(x) = \sum_{i=0}^{\infty}{A_ix^i} = \frac{1}{1-x}f(x)
 $$
